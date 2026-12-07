@@ -1,24 +1,50 @@
 public class Student {
+    private String imie;
+    private String nazwisko;
+    private int wiek;
+    private String dataUrodzenia;
 
-  private String Name;
-  private int Age;
+    public Student(String imie, String nazwisko, int wiek, String dataUrodzenia) {
+        this.imie = imie;
+        this.nazwisko = nazwisko;
+        this.wiek = wiek;
+        this.dataUrodzenia = dataUrodzenia;
+    }
 
-  public Student(String name, int age) {
-    Name = name;
-    Age = age;
-  }
+    public String getImie() {
+        return imie;
+    }
 
-  public String GetName() {return Name;}
-  public int GetAge() {return Age;}
+    public String getNazwisko() {
+        return nazwisko;
+    }
 
-  public String ToString() {
-    return Name + " " + Integer.toString(Age);
-  }
+    public int getWiek() {
+        return wiek;
+    }
 
-  public static Student Parse(String str) {
-    String[] data = str.split(" ");
-    if(data.length != 2) 
-      return new Student("Parse Error", -1);
-    return new Student(data[0], Integer.parseInt(data[1]));
-  }
+    public void setWiek(int wiek) {
+        this.wiek = wiek;
+    }
+
+    public String getDataUrodzenia() {
+        return dataUrodzenia;
+    }
+
+    public String toFileString() {
+        return imie + ";" + nazwisko + ";" + wiek + ";" + dataUrodzenia;
+    }
+
+    public static Student fromFileString(String line) {
+        String[] parts = line.split(";");
+        if (parts.length >= 4) {
+            return new Student(parts[0], parts[1], Integer.parseInt(parts[2]), parts[3]);
+        }
+        return null;
+    }
+
+    @Override
+    public String toString() {
+        return "Imie: " + imie + ", Nazwisko: " + nazwisko + ", Wiek: " + wiek + ", Data urodzenia: " + dataUrodzenia;
+    }
 }
